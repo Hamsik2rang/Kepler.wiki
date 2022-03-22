@@ -3,11 +3,8 @@
 #### 목차
 
 1. 개요
-
 2. 명명법
-
    0. 파일 확장자
-
    1. 변수
    2. 상수
    3. 일반 객체(클래스, 구조체) 및 함수
@@ -15,18 +12,13 @@
    5. 추상 클래스 및 인터페이스
    6. 열거체(enum)
    7. goto
-
-3. 들여쓰기 및 중괄호 규칙
-
+3. 들여쓰기, 중괄호 및 띄어쓰기 규칙
    1. 들여쓰기
    2. 중괄호
-
+   3. 띄어쓰기
 4. 주석(Comment)
-
 5. 변수/함수
-
 6. 객체(클래스, 구조체)
-
 7. 참고
 
 ## 1. 개요
@@ -90,7 +82,7 @@ public:
 void Renderer::SetBuffer(char** ppBits)
 {
     ppBits = new char*[30];	// 이중 포인터는 두 번 참조하므로 pp
-    for(int i = 0; i < 30; i++)
+    for (int i = 0; i < 30; i++)
     {
     	ppBits[i] = new char[30];    
     }
@@ -158,7 +150,7 @@ void foo()
 {
     bool bResult = false;
     
-    if(SomethingFailed())
+    if (SomethingFailed())
     {
 	goto lb_return;
     }
@@ -232,9 +224,9 @@ bool CalculateClipArea(const int* pInSrc, const int* pOutSrc, int* pOutSrc, int*
 void CopyContainer(_In_ const int* pSrcBuffer, _Out_ int* pDestBuffer, const int size)
 {
     pDestBuffer = new int[size];
-    for(int i=0;i<size;i++)
+    for (int i = 0; i < size; i++)
     {
-		pDestBuffer[i] = pSrcBuffer[i];
+	pDestBuffer[i] = pSrcBuffer[i];
     }
 }
 ```
@@ -266,7 +258,7 @@ class IDrawable
 ```c++
 enum eColor
 {
-	RED=0,
+    RED=0,
     GREEN,
     BLUE,
 }
@@ -299,7 +291,7 @@ class ExampleClass
 또한 짧은 문장이라 할 지라도 새로운 코드는 다음 줄에 작성합니다.
 
 ```c++
-if(shortStatementOnSingleLine) break;	// Wrong
+if (shortStatementOnSingleLine) break;	// Wrong
 else
     break;	// OK
 ```
@@ -328,7 +320,7 @@ void foo()
     bool bResult = false;
     if(SomethingFailed())
     {
-		goto lb_return;
+	goto lb_return;
     }
     bResult = true;
     
@@ -380,6 +372,20 @@ while (sum > 0)
 }
 ```
 
+### 3.3. 띄어쓰기
+**조건문, 반복문의 시작하는 괄호**는 키워드와 한 칸 띄어 씁니다.
+```c++
+for(int i = 0; i < 3; i++)    // Wrong
+{
+    // Loop somthing
+}
+
+for (int i = 0; i < 3; i++)    // OK
+{
+    // Loop something
+}
+```
+
 ## 4. 주석(Comment)
 
 **한 줄 주석**은 다음 줄로 넘어가지 않을 정도의 길이인 경우 문장 옆에 작성 가능합니다.
@@ -408,12 +414,12 @@ Mat4f LookAt(Vec3f eye, Vec3f at, const Vec3f worldUp = Vec3f(0.0f, 1.0f, 0.0f))
 ```c++
 auto pRenderer = new Renderer;	// OK. 이 줄만 봐도 pRenderer가 Renderer* 타입인 걸 알 수 있음.
 
-for(auto iter* = v.begin(); iter!= v.end(); iter++){	// OK. iter가 stl iterator인걸 알 수 있음.
+for (auto iter* = v.begin(); iter!= v.end(); iter++){	// OK. iter가 stl iterator인걸 알 수 있음.
     //...
 }
 //...
-for(int i=0;i<container.size();i++){
-	auto next = contaier[i].first;	// Wrong. 명확한 유추가 불가능함.
+for (int i=0;i<container.size();i++){
+    auto next = contaier[i].first;	// Wrong. 명확한 유추가 불가능함.
 }
 ```
 
@@ -455,7 +461,7 @@ int& ref = a;			// OK
 ```c++
 SomethingClass::SomethingClass(const int a, const int b, const int c)
     : m_a(a)
-	, m_b(b)
+    , m_b(b)
     , m_c(c)
 {
 	//...        
