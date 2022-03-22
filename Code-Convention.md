@@ -160,7 +160,7 @@ void foo()
     
     if(SomethingFailed())
     {
-		goto lb_return;
+	goto lb_return;
     }
     bResult = true;
     
