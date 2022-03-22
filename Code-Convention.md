@@ -425,9 +425,9 @@ for (int i=0;i<container.size();i++){
 
 **`NULL`** 을 사용하지 않고 타입에 맞게 구분해 사용합니다.
 
-* 문자 = '\0'
-* 주소 = nullptr
-* 정수 = 0
+* 문자(character) = `'\0'`
+* 주소(pointer) = `nullptr`
+* 정수(integer) = `0`
 
 ```c++
 char frameText[] = NULL;	// Wrong
