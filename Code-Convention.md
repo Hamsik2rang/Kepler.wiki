@@ -55,8 +55,8 @@ bool bIsEmpty = true;
 class Renderer
 {
 private:
-    bool m_bIsOptimized = false;	// OK
-    bool m_bCantRender = true;	// Wrong. 부정적인 이름으로 작성 금지
+    bool m_bIsOptimized = false; // OK
+    bool m_bCantRender = true;	 // Wrong. 부정적인 이름으로 작성 금지
 };
 
 void Foo()
@@ -300,7 +300,7 @@ else
 class ExampleClass
 {
     private:		// Wrong
-public:				// OK
+public:			// OK
 };
 
 void foo()
@@ -312,7 +312,7 @@ void foo()
         break;
         case 'B':	// Wrong
             break;
-	default:		// OK
+	default:	// OK
     }
     
     bool bResult = false;
@@ -452,12 +452,12 @@ for (int i=0;i<container.size();i++){
 ```c++
 char frameText[] = NULL;	// Wrong
 char* pBuffer = NULL;		// Wrong
-int data = NULL;			// Wrong
+int data = NULL;		// Wrong
 
 
 char frameText[] = {'\0'};	// OK
 char* pBuffer = nullptr;	// OK
-int data = 0;				// OK
+int data = 0;			// OK
 ```
 
 **포인터 연산자** 혹은 **참조자 선언 연산자**는 키워드에 붙입니다.
