@@ -57,9 +57,9 @@ class Renderer
 private:
     bool m_bIsOptimized = false;	// OK
     bool m_bCantRender = true;	// Wrong. 부정적인 이름으로 작성 금지
-}
+};
 
-void foo()
+void Foo()
 {
     bool bCheck[4]={false}	// OK. 그러나 권장되진 않음.
 }
@@ -77,7 +77,7 @@ private:
     char** m_ppBits;
 public:    
     void SetBuffer();
-}
+};
 
 void Renderer::SetBuffer(char** ppBits)
 {
@@ -93,7 +93,7 @@ void Renderer::SetBuffer(char** ppBits)
 **로컬 변수와 매개변수, 구조체 멤버 변수**는 앞에 별도의 구분자를 가지지 않습니다
 
 ```c++
-void foo(int someVariable)
+void Foo(int someVariable)
 {
     int maxX;
     std::vector<int> distOfVertex;
@@ -103,7 +103,7 @@ struct Position
 {
     int x;
     int y;
-}
+};
 ```
 
 **클래스 멤버 변수**는 앞에 `m_` 구분자를 가집니다.
@@ -115,7 +115,7 @@ private:
     float m_x;
     float m_y;
     float m_z;
-}
+};
 ```
 
 **static 멤버 변수**는 앞에 `s_` 구분자를 가집니다.
@@ -127,7 +127,7 @@ private:
     static int s_row;
     static Matrix* s_pInstance;
     //...
-}
+};
 ```
 
 **전역 변수(Global Variable)** 는 앞에 `g_` 구분자를 가집니다.
@@ -146,7 +146,7 @@ int main()
 **goto label**은 앞에 `lb_` 구분자를 가집니다.
 
 ```c++
-void foo()
+void Foo()
 {
     bool bResult = false;
     
@@ -178,17 +178,17 @@ const float FPS{60.0f};
 void DoSomething()
 {
     // do something
-}
+};
 
 class SomethingClass
 {
     //...
-}
+};
 
 struct SomethingStruct
 {
     //...
-}
+};
 ```
 
 **값을 설정하거나 반환하는** 함수는 어떤 값을 설정/반환하는지 명확히 알 수 있게 명명합니다.
@@ -206,7 +206,7 @@ public:
     
     float GetFovY() const;
     float GetAspect() const;
-}
+};
 ```
 
 ### 2.4. 전용 매개변수
@@ -239,7 +239,7 @@ void CopyContainer(_In_ const int* pSrcBuffer, _Out_ int* pDestBuffer, const int
 class AbTransform
 {
     //...
-}
+};
 ```
 
 **인터페이스(Interface)** 는 클래스 이름 앞에 `I`를 붙입니다.
@@ -248,7 +248,7 @@ class AbTransform
 class IDrawable
 {
     //...
-}
+};
 ```
 
 ### 2.6. 열거체
@@ -261,20 +261,18 @@ enum eColor
     RED=0,
     GREEN,
     BLUE,
-}
+};
 
 enum class eTrafficLight
 {
     RED_LIGHT=0,
     GREEN_LIGHT,
     BLUE_LIGHT,
-}
+};
 ```
 
 ## 3. 들여쓰기 및 중괄호 규칙
-
 ### 3.1. 들여쓰기
-
 **코드 작성 시 들여쓰기(Indent)** 는 공백 4칸을 사용합니다.
 
 - **스페이스바 4회 사용**을 권장하나, **탭(Tab)** 의 경우 입력 시 **에디터 상에서 공백 4회가 입력되도록 설정(Visual Studio 기본 설정)** 되어 있다면 사용해도 무방합니다.
@@ -285,7 +283,7 @@ class ExampleClass
   int twoSpace;		// Wrong
     int fourSpace;	// OK
     int oneTab;		// OK
-}
+};
 ```
 
 또한 짧은 문장이라 할 지라도 새로운 코드는 다음 줄에 작성합니다.
@@ -303,7 +301,7 @@ class ExampleClass
 {
     private:		// Wrong
 public:				// OK
-}
+};
 
 void foo()
 {
@@ -318,7 +316,7 @@ void foo()
     }
     
     bool bResult = false;
-    if(SomethingFailed())
+    if (SomethingFailed())
     {
 	goto lb_return;
     }
@@ -330,17 +328,15 @@ lb_return:
 ```
 
 ### 3.2. 중괄호
-
-모든 중괄호는 기본적으로 **BSD Style**로 작성합니다.
-
+중괄호는 기본적으로 **BSD Style**로 작성합니다.
 **BSD Style**은 여는 중괄호를 새 줄에 배치하며, 닫는 중괄호는 여는 중괄호와 다른 줄에 배치합니다.
 
 ```c++
-void foo(){	// Wrong
+void Foo(){	// Wrong
     // do something
 }
 
-void bar()	// OK
+void Bar()	// OK
 {
     
 }
@@ -349,12 +345,36 @@ while (true){	// Wrong
     
 }
 
-if(true) 
+if (true) 
 {/*...*/}	//Wrong
 
 while (true)	// OK 
 {
     
+}
+```
+
+**Namespace**, **Lambda**의 경우 시작하는 중괄호를 같은 줄에 배치합니다.
+```c++
+#include <functional>
+#include <iostream>
+
+namespace hs {
+    class SomethingClass
+    {
+        //...
+    public:
+        void Foo() const;
+    };
+
+    void SomethingClass::Foo() const
+    {
+        std::function<void()> f = []()->void {
+            std::cout << "Hello World" << std::endl;
+        };
+
+        f();
+    }
 }
 ```
 
