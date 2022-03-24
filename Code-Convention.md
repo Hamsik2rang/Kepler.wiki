@@ -74,14 +74,14 @@ class Renderer
 {
 private:
     Camera* m_pCamera;
-    char** m_ppBits;
+    char** m_ppBits;    // 이중 포인터는 두 번 참조하므로 pp
 public:    
     void SetBuffer();
 };
 
 void Renderer::SetBuffer(char** ppBits)
 {
-    ppBits = new char*[30];	// 이중 포인터는 두 번 참조하므로 pp
+    ppBits = new char*[30];	
     for (int i = 0; i < 30; i++)
     {
     	ppBits[i] = new char[30];    
