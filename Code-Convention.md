@@ -7,6 +7,7 @@
    0. 파일 확장자
    1. 변수
    2. 상수
+   3. 네임스페이스(namespace)
    3. 일반 객체(클래스, 구조체) 및 함수
    4. 전용 매개변수
    5. 추상 클래스 및 인터페이스
@@ -169,8 +170,21 @@ lb_return:
 constexpr MAX_VERTEX_SIZE{1024};
 const float FPS{60.0f};
 ```
+### 2.3. 네임스페이스(Namespace)
+**네임스페이스(Namespace)**는 오직 소문자만을 사용해 명명합니다.
 
-### 2.3. 일반 객체(클래스, 구조체) 및 함수
+```c++
+namespace Kepler {    // Wrong
+    // declare something..
+}
+
+namespace kepler {    // OK.
+    // declare somethin
+}
+```
+
+
+### 2.4. 일반 객체(클래스, 구조체) 및 함수
 
 **객체(클래스, 구조체)** 와 **모든 함수**는 **파스칼 표기법(PascalCasing)** 을 사용합니다.
 
