@@ -20,7 +20,8 @@
 4. 주석(Comment)
 5. 변수/함수
 6. 객체(클래스, 구조체)
-7. 참고
+7. 네임스페이스(namespace)
+8. 참고
 
 ## 1. 개요
 
@@ -506,7 +507,9 @@ SomethingClass::SomethingClass(const int a, const int b, const int c)
 
 **`override`**, **`final`** 키워드를 반드시 사용합니다.
 
+## 7. 네임스페이스(namespace)
+**using namespace 구문은 절대 헤더 단위로 작성하지 않습니다.**
 
-
+## 8. 참고
 --추후 작성--
 
