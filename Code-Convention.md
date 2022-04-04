@@ -248,15 +248,6 @@ void CopyContainer(_In_ const int* pSrcBuffer, _Out_ int* pDestBuffer, const int
 
 ### 2.5. 추상 클래스 및 인터페이스
 
-**추상 클래스(Abstract Class)** 는 클래스 이름 앞에 `Ab`를 붙입니다.
-
-```c++
-class AbTransform
-{
-    //...
-};
-```
-
 **인터페이스(Interface)** 는 클래스 이름 앞에 `I`를 붙입니다.
 
 ```c++
