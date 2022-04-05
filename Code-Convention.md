@@ -502,5 +502,7 @@ SomethingClass::SomethingClass(const int a, const int b, const int c)
 **using namespace 구문은 절대 헤더 단위로 작성하지 않습니다.**
 
 ## 8. 참고
---추후 작성--
+[C++ 코딩 표준 - Pope Kim](https://docs.popekim.com/ko/coding-standards/cpp)  
+
+[Unreal Engine Coding Standard](https://docs.unrealengine.com/4.27/en-US/ProductionPipelines/DevelopmentSetup/CodingStandard/)
 
