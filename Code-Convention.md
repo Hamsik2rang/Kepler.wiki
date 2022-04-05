@@ -259,21 +259,21 @@ class IDrawable
 
 ### 2.6. 열거체
 
-**열거체 및 열거 클래스**는 클래스 이름 앞에 `e`를 붙이고, 내부 변수는 모두 대문자와 밑줄 기호`_` 만을 이용해 작성합니다.
+**열거체 및 열거 클래스**는 클래스 이름 앞에 `e`를 붙이고, 내부 변수는 파스칼 케이스(PascalCasing) 형태로 작성합니다.
 
 ```c++
 enum eColor
 {
-    RED=0,
-    GREEN,
-    BLUE,
+    Red=0,
+    Green,
+    Blue,
 };
 
 enum class eTrafficLight
 {
-    RED_LIGHT=0,
-    GREEN_LIGHT,
-    BLUE_LIGHT,
+    RedLight=0,
+    GreenLight,
+    BlueLight,
 };
 ```
 
