@@ -172,7 +172,7 @@ constexpr MAX_VERTEX_SIZE{1024};
 const float FPS{60.0f};
 ```
 ### 2.3. 네임스페이스(Namespace)
-**네임스페이스(Namespace)**는 오직 소문자만을 사용해 명명합니다.
+**네임스페이스(Namespace)** 는 오직 소문자만을 사용해 명명합니다.
 
 ```c++
 namespace Kepler {    // Wrong
@@ -432,6 +432,18 @@ Mat4f LookAt(Vec3f eye, Vec3f at, const Vec3f worldUp = Vec3f(0.0f, 1.0f, 0.0f))
     //...
 }
 ```
+**추후 구현해야 할 기능**에 대해 알리는 주석 앞에는 `TODO:` 키워드를 작성합니다.  
+**추후에 있을 추가 구현이나 함수 리팩토링 시 주의해야 할 사항**에 대해 알리는 주석 앞에는 `NOTICE:` 키워드를 작성합니다.  
+```c++
+void OnUpdate()
+{
+    // TODO: Update Loop마다 수행할 작업을 작성합니다.
+}
+//...
+
+// NOTICE: EntryPoint 헤더는 반드시 가장 마지막에 추가되어야 합니다!!
+#include "Core/EntryPoint.h"
+```
 
 ## 5. 변수/함수
 
@@ -496,7 +508,30 @@ SomethingClass::SomethingClass(const int a, const int b, const int c)
 
 **복사 생성자**, **이동 생성자**는 반드시 직접 구현한 것만 사용합니다.
 
-**`override`**, **`final`** 키워드를 반드시 사용합니다.
+**`override`**, **`final`** 키워드를 반드시 사용합니다.  
+
+**`virtual`** 함수의 경우 최초의 함수가 아니라 `override` 혹은 `final` 선언된 함수라 하더라도 코드 가독성을 위해 앞에 반드시 `virtual`키워드를 명시합니다.
+```c++
+class BaseClass
+{
+protected:
+    virtual void Foo() = 0;    
+    virtual void Bar() = 0;
+};
+
+class FirstDerivedClass : public BaseClass
+{
+protected:
+    virtual void Foo() override;  // OK. override function이지만 여전히 virtual을 명시합니다.
+    void Bar() final;             // WRONG. override/final 함수는 virtual을 작성하지 않아도 돌아가지만 코드 가독성을 위해 virtual을 반드시 붙입시다.
+};
+
+class SecondDerivedClass : public FirstDerivedClass
+{
+public:
+    virtual void Foo() final;     // OK.
+};
+```
 
 ## 7. 네임스페이스(namespace)
 **using namespace 구문은 절대 헤더 단위로 작성하지 않습니다.**
