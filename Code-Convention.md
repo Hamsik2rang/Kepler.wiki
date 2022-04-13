@@ -424,7 +424,8 @@ b += 4;
 
 ```
 
-함수의 경우 스코프 중괄호를 새 줄에서부터 시작합니다. 다만 짧은 함수는 시그니처와 같은 줄에 한 줄로 작성할 수 있습니다.
+함수의 경우 스코프 중괄호를 새 줄에서부터 시작합니다. 다만 짧은 함수나 조건문은 시그니처와 **같은 줄에 한 줄로 작성**할 수 있습니다.  
+이 때, 한 줄로 작성하더라도 중괄호는 생략할 수 없습니다!
 ```c++
 void Foo()  // OK
 {
@@ -434,6 +435,21 @@ void Foo()  // OK
 }
 
 void Bar() { /*...*/ } // OK
+
+// OK
+if(m_pDevice)
+{
+    m_pDevice->Release();
+    m_pDevice = nullptr;
+}
+
+// OK
+if(m_pContext) { m_pContext->Release(); m_pContext = nullptr; }
+
+// Wrong. 중괄호를 생략하지 않습니다.
+if(m_pSwapChain) m_pSwapChain->Release();
+if(
+
 ```
 
 ## 4. 주석(Comment)
