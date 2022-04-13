@@ -444,12 +444,10 @@ if(m_pDevice)
 }
 
 // OK
-if(m_pContext) { m_pContext->Release(); m_pContext = nullptr; }
+if(m_pContext) { m_pContext->Release(); }
 
 // Wrong. 중괄호를 생략하지 않습니다.
 if(m_pSwapChain) m_pSwapChain->Release();
-if(
-
 ```
 
 ## 4. 주석(Comment)
