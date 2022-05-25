@@ -22,7 +22,8 @@
 5. 변수/함수
 6. 객체(클래스, 구조체)
 7. 네임스페이스(namespace)
-8. 참고
+8. 쉐이더 파일
+9. 참고
 
 ## 1. 개요
 
@@ -574,7 +575,20 @@ public:
 ## 7. 네임스페이스(namespace)
 **using namespace 구문은 절대 헤더 단위로 작성하지 않습니다.**
 
-## 8. 참고
+## 8. 쉐이더 파일(Shaders)
+쉐이더 파일의 엔트리 함수는 모두 **main**으로 명명합니다.  
+
+쉐이더 파일명은 가장 앞 두 글자를 쉐이더 프로그램 종류로 명명합니다.  
+
+쉐이더 파일의 확장자는 `*.hlsl` 또는 `*.glsl`로 지정합니다.
+* Vertex Shader = VS~
+* Hull Shader = HS~
+* Domain Shader = DS~
+* Pixel Shader = PS~
+* Compute Shader = CS~
+
+* Fragment Shader = FS~
+## 9. 참고
 [C++ 코딩 표준 - Pope Kim](https://docs.popekim.com/ko/coding-standards/cpp)  
 
 [Unreal Engine Coding Standard](https://docs.unrealengine.com/4.27/en-US/ProductionPipelines/DevelopmentSetup/CodingStandard/)
