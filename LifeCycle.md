@@ -5,7 +5,7 @@
 전체 흐름은 위와 같습니다.
 
 ## Initialize Sequence
-![](https://github.com/Hamsik2rang/Kepler/blob/main/Documents/LifeCycle/Init%20Sequence.png?raw=true)  
+![](https://github.com/Hamsik2rang/Kepler/blob/main/Documents/LifeCycle/Init-Sequence.png?raw=true)  
 
 어플리케이션 실행 시 엔진 모듈들을 초기화합니다.  
 초기화 순서는 위 시퀀스 흐름대로 진행됩니다.
@@ -13,7 +13,7 @@
 GUI 모듈의 경우 ImGui 외부 라이브러리를 이용하므로 GUI Backend부분의 초기화는 엔진과 별개로 진행됩니다.
 
 ## Main Sequence
-![](https://github.com/Hamsik2rang/Kepler/blob/main/Documents/LifeCycle/main%20sequence.png?raw=true)  
+![](https://github.com/Hamsik2rang/Kepler/blob/main/Documents/LifeCycle/main-sequence.png?raw=true)  
 
 엔진의 메인 시퀀스입니다.
 초기화가 끝난 후 메인 루프가 시작되며, 어플리케이션 종료 이벤트가 발생하기 전까지 반복됩니다.
