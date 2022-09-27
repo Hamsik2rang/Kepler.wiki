@@ -11,7 +11,7 @@
    3. 일반 객체(클래스, 구조체) 및 함수
    4. 전용 매개변수
    5. 추상 클래스 및 인터페이스
-   6. 열거체(enum)
+   6. 열거 클래스(enum class)
    7. goto
 3. 들여쓰기, 중괄호 및 띄어쓰기 규칙
    1. 들여쓰기(Indent)
@@ -261,17 +261,17 @@ class IDrawable
 
 ### 2.6. 열거체
 
-**열거체 및 열거 클래스**는 클래스 이름 앞에 `e`를 붙이고, 내부 변수는 파스칼 케이스(PascalCasing) 형태로 작성합니다.
+**열거 클래스**는 클래스 이름 앞에 `E`를 붙이고, 내부 변수는 파스칼 케이스(PascalCasing) 형태로 작성합니다. **열거체**의 경우 따로 E를 붙이지 않습니다.
 
 ```c++
-enum eColor
+enum Color
 {
     Red=0,
     Green,
     Blue,
 };
 
-enum class eTrafficLight
+enum class ETrafficLight
 {
     RedLight=0,
     GreenLight,
